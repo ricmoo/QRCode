@@ -4,6 +4,7 @@
  * This library is written and maintained by Richard Moore.
  * Major parts were derived from Project Nayuki's library.
  *
+ * Copyright (c) 2025 Michael R Sweet
  * Copyright (c) 2017 Richard Moore     (https://github.com/ricmoo/QRCode)
  * Copyright (c) 2017 Project Nayuki    (https://www.nayuki.io/page/qr-code-generator-library)
  *
@@ -37,12 +38,7 @@
 #ifndef __QRCODE_H_
 #define __QRCODE_H_
 
-#ifndef __cplusplus
-typedef unsigned char bool;
-static const bool false = 0;
-static const bool true = 1;
-#endif
-
+#include <stdbool.h>
 #include <stdint.h>
 
 
@@ -64,6 +60,14 @@ static const bool true = 1;
 #ifndef LOCK_VERSION
 #define LOCK_VERSION       0
 #endif
+
+
+// Version Numbers
+#if LOCK_VERSION == 0
+#define VERSION_AUTO       0
+#endif // LOCK_VERSION == 0
+#define VERSION_MIN        1
+#define VERSION_MAX        40
 
 
 typedef struct QRCode {
